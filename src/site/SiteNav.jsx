@@ -27,7 +27,7 @@ export const SiteNav = ({ onReportBug }) => {
         toggleRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia('(min-width: 1025px)');
+    const desktop = window.matchMedia('(min-width: 1121px)');
     const onBreakpoint = (e) => e.matches && setOpen(false);
 
     document.addEventListener('keydown', onKey);
