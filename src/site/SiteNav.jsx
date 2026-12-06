@@ -1,14 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X, Bug } from 'lucide-react';
-import { BugReportModal } from '../app/BugReportModal.jsx';
 import { BrandLogo } from '../components/BrandLogo.jsx';
 import { NAV_LINKS } from './content.js';
 import { useScrollSpy } from './motion.js';
 
-export const SiteNav = () => {
+export const SiteNav = ({ onReportBug }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [bugModalOpen, setBugModalOpen] = useState(false);
   const active = useScrollSpy();
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
@@ -29,7 +27,7 @@ export const SiteNav = () => {
         toggleRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia('(min-width: 961px)');
+    const desktop = window.matchMedia('(min-width: 1025px)');
     const onBreakpoint = (e) => e.matches && setOpen(false);
 
     document.addEventListener('keydown', onKey);
@@ -72,42 +70,23 @@ export const SiteNav = () => {
           </ul>
         </nav>
 
-        <div className="site-nav__actions" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="site-nav__actions">
           <button
             type="button"
-            className="ft-bug-trigger"
-            onClick={() => setBugModalOpen(true)}
+            className="site-nav__bug"
+            onClick={() => onReportBug?.()}
             title="Report a defect or issue"
             aria-label="Report a bug"
           >
-            <Bug size={14} />
-            <span>Report Bug</span>
+            <Bug size={15} aria-hidden="true" />
+            <span className="site-nav__bug-label">Report bug</span>
           </button>
-          <a
-            href="#/login"
-            className="site-nav__link"
-            style={{ fontSize: '13px', fontWeight: '700', color: '#8fa0c0', padding: '6px 12px' }}
-          >
-            Sign In
-          </a>
-          <a
-            href="#/register"
-            style={{
-              fontSize: '13px',
-              fontWeight: '700',
-              color: '#00d2ff',
-              background: 'rgba(0, 210, 255, 0.1)',
-              border: '1px solid rgba(0, 210, 255, 0.3)',
-              borderRadius: '8px',
-              padding: '6px 12px',
-              textDecoration: 'none'
-            }}
-          >
-            Register
+          <a href="#/login" className="site-nav__link site-nav__signin">
+            Sign in
           </a>
           <a href="#/app" className="ft-btn ft-btn--primary ft-btn--sm site-nav__cta">
             <span>Launch Shop OS</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <button
             ref={toggleRef}
@@ -142,16 +121,24 @@ export const SiteNav = () => {
               </li>
             ))}
           </ul>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '16px' }}>
+          <div className="site-nav__panel-actions">
             <a href="#/login" className="ft-btn ft-btn--secondary ft-btn--block" onClick={close}>
-              Sign In to Panel
+              Sign in
             </a>
-            <a href="#/register" className="ft-btn ft-btn--secondary ft-btn--block" style={{ borderColor: 'rgba(0, 210, 255, 0.4)', color: '#00d2ff' }} onClick={close}>
-              Register New Account
+            <a href="#/register" className="ft-btn ft-btn--ghost ft-btn--block" onClick={close}>
+              Create owner account
             </a>
+            <button
+              type="button"
+              className="ft-btn ft-btn--ghost ft-btn--block"
+              onClick={() => { close(); onReportBug?.(); }}
+            >
+              <Bug size={16} aria-hidden="true" />
+              <span>Report a bug</span>
+            </button>
             <a href="#/app" className="ft-btn ft-btn--primary ft-btn--block" onClick={close}>
-              Launch Shop OS
-              <ArrowUpRight size={18} aria-hidden="true" />
+              <span>Launch Shop OS</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
         </nav>
@@ -162,11 +149,6 @@ export const SiteNav = () => {
         aria-hidden="true"
         tabIndex={-1}
         onClick={close}
-      />
-      <BugReportModal
-        open={bugModalOpen}
-        onClose={() => setBugModalOpen(false)}
-        currentSection="landing-page"
       />
     </header>
   );

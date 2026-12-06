@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './site.css';
 import { SiteNav } from './SiteNav.jsx';
 import { Hero } from './Hero.jsx';
@@ -7,10 +7,12 @@ import { Intro, Platform } from './Platform.jsx';
 import { Workspaces } from './Workspaces.jsx';
 import { Diagnostics, Workflow, Reasons } from './Story.jsx';
 import { Membership, GetStarted, SiteFooter } from './Closing.jsx';
+import { BugReportModal } from '../app/BugReportModal.jsx';
 import { useReveal } from './motion.js';
 
 export const LandingPage = () => {
   const rootRef = useRef(null);
+  const [bugModalOpen, setBugModalOpen] = useState(false);
   useReveal(rootRef);
 
   // Honour an in-page anchor on first load (e.g. /#workflow); otherwise start at the top
@@ -27,7 +29,7 @@ export const LandingPage = () => {
   return (
     <div className="site" ref={rootRef}>
       <a href="#main" className="skip-link">Skip to content</a>
-      <SiteNav />
+      <SiteNav onReportBug={() => setBugModalOpen(true)} />
       <main id="main" tabIndex={-1}>
         <Hero />
         <CarShowcase />
@@ -41,6 +43,11 @@ export const LandingPage = () => {
         <GetStarted />
       </main>
       <SiteFooter />
+      <BugReportModal
+        open={bugModalOpen}
+        onClose={() => setBugModalOpen(false)}
+        currentSection="landing-page"
+      />
     </div>
   );
 };

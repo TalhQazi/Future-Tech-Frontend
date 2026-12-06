@@ -1,17 +1,9 @@
 import React, { useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Cpu, Check, X as XIcon } from 'lucide-react';
+import { ArrowUpRight, Cpu, Check, X as XIcon } from 'lucide-react';
 import { ROLES, PROTOCOLS } from './content.js';
 import { appHref } from '../router.js';
 import { usePointerParallax } from './motion.js';
 import { ChironProfile } from './ChironProfile.jsx';
-
-// [x%, y%, size px, duration s, delay s] — fixed so the layout is deterministic
-const PARTICLES = [
-  [6, 18, 2, 9, 0], [14, 62, 3, 12, 2], [22, 34, 2, 10, 4], [31, 82, 2, 14, 1],
-  [44, 12, 3, 11, 3], [52, 58, 2, 9, 5], [61, 26, 2, 13, 2], [68, 74, 3, 10, 0],
-  [76, 14, 2, 12, 6], [83, 48, 2, 9, 3], [90, 30, 3, 14, 1], [95, 70, 2, 11, 4],
-  [38, 46, 2, 15, 7], [72, 90, 2, 12, 2], [8, 88, 2, 10, 5], [57, 40, 2, 13, 8]
-];
 
 const HEADLINE = [
   ['Turn', 'every', 'inspection'],
@@ -87,29 +79,13 @@ const HeroVisual = () => {
                 <span className="hv-live"><span className="live-dot" /> Live</span>
               </div>
 
-              {/* Dynamic Animated Car Telemetry Hologram */}
-              <div style={{
-                position: 'relative',
-                margin: '0.85em 0',
-                padding: '0.65em 0.85em',
-                borderRadius: '0.9em',
-                background: 'linear-gradient(135deg, rgba(7, 16, 36, 0.95) 0%, rgba(10, 14, 26, 0.95) 100%)',
-                border: '1px solid rgba(0, 168, 255, 0.35)',
-                overflow: 'hidden',
-                boxShadow: '0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 168, 255, 0.2)'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.3em', fontSize: '0.78em' }}>
-                  <span style={{ color: '#00a8ff', fontWeight: '800', letterSpacing: '0.04em' }}>
-                    CAN BUS · 2024 BUGATTI CHIRON PUR SPORT (W16)
-                  </span>
-                  <span style={{ color: '#ff5d7d', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#ff5d7d', display: 'inline-block', animation: 'car-blink 1s infinite' }} />
-                    CYL 2 FAULT NODE
-                  </span>
+              {/* Vehicle bus capture header */}
+              <div className="hv-profile">
+                <div className="hv-profile__meta">
+                  <span>CAN-FD Telemetry · W16 Bay Capture</span>
+                  <span className="hv-profile__fault">Cyl 2 fault active</span>
                 </div>
-
-                {/* Bugatti Chiron Side Profile (static render of the 3D model) */}
-                <ChironProfile height="54px" />
+                <ChironProfile height="46px" />
               </div>
 
               <div className="hv-dtc">
@@ -213,20 +189,7 @@ const HeroVisual = () => {
 export const Hero = () => (
   <section id="top" className="hero" aria-labelledby="hero-title">
     <div className="hero__bg" aria-hidden="true">
-      <div className="hero__glow hero__glow--violet" />
-      <div className="hero__glow hero__glow--cyan" />
-      <div className="hero__floor">
-        <div className="hero__floor-grid" />
-      </div>
-      <div className="hero__particles">
-        {PARTICLES.map(([x, y, s, t, d], i) => (
-          <span
-            key={i}
-            style={{ '--x': `${x}%`, '--y': `${y}%`, '--s': `${s}px`, '--t': `${t}s`, '--dl': `${-d}s` }}
-          />
-        ))}
-      </div>
-      <div className="hero__grain" />
+      <div className="hero__horizon" />
     </div>
 
     <div className="container hero__inner">
@@ -246,17 +209,13 @@ export const Hero = () => (
           No second diagnostics app. No duplicate typing.
         </p>
 
-        <div className="hero__actions" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
-          <a href="#/register" className="ft-btn ft-btn--primary ft-btn--lg">
-            <span>Register Account</span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+        <div className="hero__actions">
+          <a href="#/app" className="ft-btn ft-btn--primary ft-btn--lg">
+            <span>Open Shop OS</span>
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-          <a href="#/login" className="ft-btn ft-btn--secondary ft-btn--lg" style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#fff', borderColor: 'rgba(255, 255, 255, 0.15)' }}>
-            <span>Sign In to Panel</span>
-          </a>
-          <a href="#/app" className="ft-btn ft-btn--ghost ft-btn--lg">
-            <span>Live Workspace Demo</span>
-            <ArrowUpRight size={18} aria-hidden="true" />
+          <a href="#/login" className="ft-btn ft-btn--secondary ft-btn--lg">
+            <span>Sign in</span>
           </a>
         </div>
 
